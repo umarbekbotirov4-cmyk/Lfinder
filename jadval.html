@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadval — L finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="yuklanish">
+  <script>
+    if (localStorage.getItem('rejim') === 'tun') {
+      document.body.classList.add('tun');
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.body.classList.remove('yuklanish');
+      });
+    });
+
+    function rejimniOzgartir(tur) {
+      if (tur === 'tun') {
+        document.body.classList.add('tun');
+        localStorage.setItem('rejim', 'tun');
+      } else {
+        document.body.classList.remove('tun');
+        localStorage.setItem('rejim', 'kun');
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      var havola = e.target.closest('a[href]');
+      if (!havola) return;
+      var manzil = havola.getAttribute('href');
+      if (!manzil || manzil.charAt(0) === '#' || havola.target === '_blank') return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      e.preventDefault();
+      document.body.classList.add('sahifa-chiqish');
+      setTimeout(function () {
+        window.location.href = manzil;
+      }, 220);
+    });
+  </script>
+
+  <header class="header">
+    <a href="index.html" class="logo"><span class="logo-accent">L</span> finder</a>
+    <nav class="nav">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="jadval.html" class="nav-faol">Jadval</a>
+      <a href="ustozlar.html">Ustozlar</a>
+      <a href="aloqa.html">Aloqa</a>
+      <button type="button" class="nav-btn">Kirish</button>
+    </nav>
+  </header>
+
+  <main class="sahifa-kirish">
+    <section class="sahifa-boshi">
+      <span class="hero-tag">Haftalik tartib • L finder</span>
+      <h1 class="sahifa-sarlavha">To'garaklar va ish vaqti jadvali</h1>
+      <p class="sahifa-izoh">Haftaning har kuni o'tadigan to'garaklar va markazlarning ish vaqti bilan tanishing.</p>
+    </section>
+
+    <section class="jadval-bolim">
+      <div class="jadval-karta">
+        <table class="jadval">
+          <thead>
+            <tr>
+              <th>Kun</th>
+              <th>To'garaklar</th>
+              <th>Ish vaqti</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dushanba</td>
+              <td>Frontend dasturlash, Ingliz tili, Robototexnika</td>
+              <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
+            </tr>
+            <tr>
+              <td>Seshanba</td>
+              <td>Matematika, Grafik dizayn, Ingliz tili</td>
+              <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
+            </tr>
+            <tr>
+              <td>Chorshanba</td>
+              <td>Frontend dasturlash, Robototexnika, Koreys tili</td>
+              <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
+            </tr>
+            <tr>
+              <td>Payshanba</td>
+              <td>Matematika, Grafik dizayn, Koreys tili</td>
+              <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
+            </tr>
+            <tr>
+              <td>Juma</td>
+              <td>Frontend dasturlash, Ingliz tili, IT loyihalar</td>
+              <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
+            </tr>
+            <tr>
+              <td>Shanba</td>
+              <td>Robototexnika, Matematika, Amaliy mashg'ulotlar</td>
+              <td><span class="vaqt-belgi">10:00 – 18:00</span></td>
+            </tr>
+            <tr>
+              <td>Yakshanba</td>
+              <td>Mustaqil tayyorgarlik va maslahat soatlari</td>
+              <td><span class="vaqt-belgi">10:00 – 15:00</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <div class="rejim-burchak">
+    <button type="button" class="rejim-kun" onclick="rejimniOzgartir('kun')">Kun</button>
+    <button type="button" class="rejim-tun" onclick="rejimniOzgartir('tun')">Tun</button>
+  </div>
+
+</body>
+</html>

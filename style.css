@@ -1,0 +1,624 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap");
+
+/* Standart: KUN (Yorqin — to'q sariq va ko'k) */
+:root {
+  --bg: #fff8ef;
+  --text: #16181d;
+  --muted: #4b5563;
+  --menu-bg: #1d4ed8;
+  --menu-text: #ffffff;
+  --menu-border: #fdba74;
+  --menu-active-bg: rgba(255, 255, 255, 0.18);
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --btn-text: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: 1px solid #fdba74;
+  --card-shadow: 0 18px 36px rgba(29, 78, 216, 0.12);
+  --card-shadow-hover: 0 24px 44px rgba(29, 78, 216, 0.18);
+  --card-radius: 16px;
+  --row-hover: #fff2e0;
+  --badge-bg: #ffedd5;
+  --font-main: "Nunito", sans-serif;
+  --ease-plavniy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ikkinchi rejim: TUN (Qorong'i — #0f172a, #1e293b, #34d399) */
+body.tun {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --menu-bg: #1e293b;
+  --menu-text: #f1f5f9;
+  --menu-border: #334155;
+  --menu-active-bg: rgba(52, 211, 153, 0.16);
+  --accent: #34d399;
+  --accent-hover: #10b981;
+  --btn-text: #0f172a;
+  --card-bg: #1e293b;
+  --card-border: 1px solid #334155;
+  --card-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 18px 36px rgba(0, 0, 0, 0.4);
+  --card-radius: 12px;
+  --row-hover: #263549;
+  --badge-bg: rgba(52, 211, 153, 0.14);
+  --font-main: "Poppins", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  opacity: 1;
+  transition:
+    background-color 0.5s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy),
+    opacity 0.24s var(--ease-plavniy);
+}
+
+body.yuklanish,
+body.yuklanish .header,
+body.yuklanish .karta,
+body.yuklanish .jadval-karta,
+body.yuklanish .btn-primary,
+body.yuklanish .btn-secondary,
+body.yuklanish .nav-btn,
+body.yuklanish .hero-tag,
+body.yuklanish .karta-raqam,
+body.yuklanish .oqituvchi-belgi,
+body.yuklanish .vaqt-belgi,
+body.yuklanish .footer {
+  transition: none !important;
+}
+
+body.sahifa-chiqish {
+  opacity: 0;
+}
+
+@keyframes sahifaKirish {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sahifa-kirish {
+  animation: sahifaKirish 0.48s var(--ease-plavniy) both;
+}
+
+main,
+.kartalar,
+.eng-yaxshi-oqituvchi,
+.jadval-bolim,
+.ustozlar-tor,
+.footer {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Menyu */
+.header {
+  max-width: 1000px;
+  margin: 16px auto 0;
+  padding: 16px 24px;
+  background-color: var(--menu-bg);
+  color: var(--menu-text);
+  border: 1px solid var(--menu-border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition:
+    background-color 0.5s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy),
+    border-color 0.5s var(--ease-plavniy),
+    box-shadow 0.5s var(--ease-plavniy);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--menu-text);
+  text-decoration: none;
+  letter-spacing: -0.3px;
+  transition: color 0.45s var(--ease-plavniy);
+}
+
+.logo-accent {
+  color: var(--accent);
+  transition: color 0.45s var(--ease-plavniy);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--menu-text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition:
+    background-color 0.3s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy),
+    transform 0.25s var(--ease-plavniy);
+}
+
+.nav a:hover {
+  background-color: var(--menu-active-bg);
+  transform: translateY(-1px);
+}
+
+.nav a.nav-faol {
+  background-color: var(--menu-active-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.nav-btn {
+  background-color: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 4px;
+  transition:
+    background-color 0.35s var(--ease-plavniy),
+    color 0.35s var(--ease-plavniy),
+    transform 0.25s var(--ease-plavniy);
+}
+
+.nav-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Bosh qism */
+.hero {
+  text-align: center;
+  padding: 64px 20px 44px;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--accent);
+  background-color: var(--badge-bg);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  transition:
+    background-color 0.45s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy);
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.6px;
+  color: var(--text);
+  margin-bottom: 16px;
+  transition: color 0.45s var(--ease-plavniy);
+}
+
+.hero-desc {
+  max-width: 660px;
+  margin: 0 auto 28px;
+  font-size: 16px;
+  color: var(--muted);
+  transition: color 0.45s var(--ease-plavniy);
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition:
+    background-color 0.35s var(--ease-plavniy),
+    color 0.35s var(--ease-plavniy),
+    box-shadow 0.4s var(--ease-plavniy),
+    transform 0.25s var(--ease-plavniy);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.45s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy),
+    border-color 0.45s var(--ease-plavniy),
+    transform 0.25s var(--ease-plavniy);
+}
+
+.btn-secondary:hover {
+  background-color: var(--badge-bg);
+  transform: translateY(-2px);
+}
+
+/* Ichki sahifalar sarlavhasi */
+.sahifa-boshi {
+  text-align: center;
+  padding: 52px 20px 28px;
+}
+
+.sahifa-sarlavha {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.4px;
+  color: var(--text);
+  margin-bottom: 12px;
+  transition: color 0.45s var(--ease-plavniy);
+}
+
+.sahifa-izoh {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 15px;
+  color: var(--muted);
+  transition: color 0.45s var(--ease-plavniy);
+}
+
+/* Kartalar */
+.kartalar {
+  display: flex;
+  gap: 24px;
+  padding-top: 16px;
+  padding-bottom: 52px;
+}
+
+.karta {
+  flex: 1;
+  background-color: var(--card-bg);
+  border: var(--card-border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 24px;
+  transition:
+    background-color 0.5s var(--ease-plavniy),
+    border-color 0.5s var(--ease-plavniy),
+    border-radius 0.5s var(--ease-plavniy),
+    box-shadow 0.45s var(--ease-plavniy),
+    transform 0.3s var(--ease-plavniy);
+}
+
+.karta:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.karta-raqam {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  background-color: var(--badge-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  transition:
+    background-color 0.45s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy);
+}
+
+.karta h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 10px;
+  transition: color 0.45s var(--ease-plavniy);
+}
+
+.karta p {
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.45s var(--ease-plavniy);
+}
+
+.karta p + p {
+  margin-top: 6px;
+}
+
+/* Jadval sahifasi */
+.jadval-bolim {
+  padding-top: 12px;
+  padding-bottom: 64px;
+}
+
+.jadval-karta {
+  background-color: var(--card-bg);
+  border: var(--card-border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 20px;
+  overflow-x: auto;
+  transition:
+    background-color 0.5s var(--ease-plavniy),
+    border-color 0.5s var(--ease-plavniy),
+    border-radius 0.5s var(--ease-plavniy),
+    box-shadow 0.45s var(--ease-plavniy);
+}
+
+.jadval {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.jadval th,
+.jadval td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--menu-border);
+  font-size: 14px;
+  transition:
+    background-color 0.35s var(--ease-plavniy),
+    border-color 0.45s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy);
+}
+
+.jadval th {
+  font-weight: 800;
+  color: var(--accent);
+  background-color: var(--badge-bg);
+}
+
+.jadval th:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.jadval th:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.jadval td:first-child {
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.jadval td {
+  color: var(--muted);
+}
+
+.jadval tbody tr {
+  transition: background-color 0.28s var(--ease-plavniy);
+}
+
+.jadval tbody tr:hover {
+  background-color: var(--row-hover);
+}
+
+.jadval tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vaqt-belgi {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background-color: var(--badge-bg);
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    background-color 0.45s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy);
+}
+
+/* Ustozlar sahifasi */
+.ustozlar-tor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 12px;
+  padding-bottom: 64px;
+}
+
+.ustozlar-tor .karta {
+  flex: 1 1 calc(33.333% - 16px);
+  min-width: 260px;
+}
+
+.oqituvchi-belgi {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background-color: var(--badge-bg);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  transition:
+    background-color 0.45s var(--ease-plavniy),
+    color 0.45s var(--ease-plavniy);
+}
+
+.ustoz-tel {
+  font-weight: 700;
+  color: var(--text) !important;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--menu-border);
+  transition:
+    color 0.45s var(--ease-plavniy),
+    border-color 0.45s var(--ease-plavniy);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding-top: 24px;
+  padding-bottom: 36px;
+  border-top: 1px solid var(--menu-border);
+  color: var(--muted);
+  font-size: 14px;
+  transition:
+    color 0.45s var(--ease-plavniy),
+    border-color 0.5s var(--ease-plavniy);
+}
+
+/* Burchakdagi Kun / Tun tugmalari */
+.rejim-burchak {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+
+.rejim-kun {
+  background-color: #c2410c;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.3s var(--ease-plavniy), transform 0.25s var(--ease-plavniy);
+}
+
+.rejim-kun:hover {
+  background-color: #9a3412;
+  transform: translateY(-1px);
+}
+
+.rejim-tun {
+  background-color: #34d399;
+  color: #0f172a;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.3s var(--ease-plavniy), transform 0.25s var(--ease-plavniy);
+}
+
+.rejim-tun:hover {
+  background-color: #10b981;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .header,
+  .karta,
+  .jadval-karta,
+  .btn-primary,
+  .btn-secondary,
+  .nav-btn,
+  .rejim-kun,
+  .rejim-tun {
+    transition: none !important;
+  }
+
+  .sahifa-kirish {
+    animation: none !important;
+  }
+}
+
+/* Telefon */
+@media (max-width: 768px) {
+  .header {
+    margin: 10px 14px 0;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .nav {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .hero-title,
+  .sahifa-sarlavha {
+    font-size: 34px;
+  }
+
+  .kartalar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ustozlar-tor .karta {
+    flex: 1 1 100%;
+  }
+
+  .rejim-burchak {
+    right: 14px;
+    bottom: 14px;
+  }
+}

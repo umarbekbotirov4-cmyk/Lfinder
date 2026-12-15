@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aloqa — L finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="yuklanish">
+  <script>
+    if (localStorage.getItem('rejim') === 'tun') {
+      document.body.classList.add('tun');
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.body.classList.remove('yuklanish');
+      });
+    });
+
+    function rejimniOzgartir(tur) {
+      if (tur === 'tun') {
+        document.body.classList.add('tun');
+        localStorage.setItem('rejim', 'tun');
+      } else {
+        document.body.classList.remove('tun');
+        localStorage.setItem('rejim', 'kun');
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      var havola = e.target.closest('a[href]');
+      if (!havola) return;
+      var manzil = havola.getAttribute('href');
+      if (!manzil || manzil.charAt(0) === '#' || havola.target === '_blank') return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      e.preventDefault();
+      document.body.classList.add('sahifa-chiqish');
+      setTimeout(function () {
+        window.location.href = manzil;
+      }, 220);
+    });
+  </script>
+
+  <header class="header">
+    <a href="index.html" class="logo"><span class="logo-accent">L</span> finder</a>
+    <nav class="nav">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="jadval.html">Jadval</a>
+      <a href="ustozlar.html">Ustozlar</a>
+      <a href="aloqa.html" class="nav-faol">Aloqa</a>
+      <button type="button" class="nav-btn">Kirish</button>
+    </nav>
+  </header>
+
+  <main class="sahifa-kirish">
+    <section class="sahifa-boshi">
+      <span class="hero-tag">Bog'lanish • L finder</span>
+      <h1 class="sahifa-sarlavha">Aloqa ma'lumotlari</h1>
+      <p class="sahifa-izoh">Telefon raqam, manzil va ish joyimiz haqida batafsil ma'lumot oling.</p>
+    </section>
+
+    <section class="kartalar">
+      <article class="karta">
+        <span class="karta-raqam">01</span>
+        <h3>Telefon</h3>
+        <p>Qabulxona: +998 71 200 11 22</p>
+        <p>Aloqa markazi: +998 90 987 65 43</p>
+      </article>
+
+      <article class="karta">
+        <span class="karta-raqam">02</span>
+        <h3>Manzil</h3>
+        <p>Toshkent shahri, Chilonzor tumani, Bunyodkor shoh ko'chasi, 14-uy.</p>
+      </article>
+
+      <article class="karta">
+        <span class="karta-raqam">03</span>
+        <h3>Ish joyi</h3>
+        <p>L finder Markaziy Ofisi — 3-qavat, 304-xona (Dushanba–Shanba, 09:00–20:00).</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <div class="rejim-burchak">
+    <button type="button" class="rejim-kun" onclick="rejimniOzgartir('kun')">Kun</button>
+    <button type="button" class="rejim-tun" onclick="rejimniOzgartir('tun')">Tun</button>
+  </div>
+
+</body>
+</html>

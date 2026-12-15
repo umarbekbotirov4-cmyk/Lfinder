@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L finder — O'quv markaz qidirish platformasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="yuklanish">
+  <script>
+    if (localStorage.getItem('rejim') === 'tun') {
+      document.body.classList.add('tun');
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.body.classList.remove('yuklanish');
+      });
+    });
+
+    function rejimniOzgartir(tur) {
+      if (tur === 'tun') {
+        document.body.classList.add('tun');
+        localStorage.setItem('rejim', 'tun');
+      } else {
+        document.body.classList.remove('tun');
+        localStorage.setItem('rejim', 'kun');
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      var havola = e.target.closest('a[href]');
+      if (!havola) return;
+      var manzil = havola.getAttribute('href');
+      if (!manzil || manzil.charAt(0) === '#' || havola.target === '_blank') return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      e.preventDefault();
+      document.body.classList.add('sahifa-chiqish');
+      setTimeout(function () {
+        window.location.href = manzil;
+      }, 220);
+    });
+  </script>
+
+  <header class="header">
+    <a href="index.html" class="logo"><span class="logo-accent">L</span> finder</a>
+    <nav class="nav">
+      <a href="index.html" class="nav-faol">Bosh sahifa</a>
+      <a href="jadval.html">Jadval</a>
+      <a href="ustozlar.html">Ustozlar</a>
+      <a href="aloqa.html">Aloqa</a>
+      <button type="button" class="nav-btn">Kirish</button>
+    </nav>
+  </header>
+
+  <main class="sahifa-kirish">
+    <section class="hero" id="bosh-sahifa">
+      <span class="hero-tag">Demo Day Loyiha • L finder</span>
+      <h1 class="hero-title">O'zingizga mos o'quv markazni L finder bilan tez toping</h1>
+      <p class="hero-desc">Foydalanuvchi saytga kirib, o'ziga mos o'quv markazni qidiradi, lekin ko'pincha ishonchli ma'lumot va to'g'ridan-to'g'ri bog'lanish imkonini topishga qiynaladi.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary">Markaz qidirish</button>
+        <button type="button" class="btn-secondary">Ro'yxatdan o'tish</button>
+      </div>
+    </section>
+
+    <section class="kartalar">
+      <article class="karta">
+        <span class="karta-raqam">01</span>
+        <h3>Eng taniqli markazlar</h3>
+        <p>Eng ko'p taniqli o'quv markazlarini ko'rsatib turadi va o'zingizga mosini tanlashga yordam beradi.</p>
+      </article>
+
+      <article class="karta">
+        <span class="karta-raqam">02</span>
+        <h3>Registratsiya qilish</h3>
+        <p>Platformada tezda registratsiya qilib, kerakli kurs va o'quv markazlarni qulay kuzatib boring.</p>
+      </article>
+
+      <article class="karta">
+        <span class="karta-raqam">03</span>
+        <h3>Markaz egalari nomeri</h3>
+        <p>O'quv markaz egalari nomerlarini bir joyda toping va savollaringizga darhol javob oling.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <div class="rejim-burchak">
+    <button type="button" class="rejim-kun" onclick="rejimniOzgartir('kun')">Kun</button>
+    <button type="button" class="rejim-tun" onclick="rejimniOzgartir('tun')">Tun</button>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ustozlar — L finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="yuklanish">
+  <script>
+    if (localStorage.getItem('rejim') === 'tun') {
+      document.body.classList.add('tun');
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.body.classList.remove('yuklanish');
+      });
+    });
+
+    function rejimniOzgartir(tur) {
+      if (tur === 'tun') {
+        document.body.classList.add('tun');
+        localStorage.setItem('rejim', 'tun');
+      } else {
+        document.body.classList.remove('tun');
+        localStorage.setItem('rejim', 'kun');
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      var havola = e.target.closest('a[href]');
+      if (!havola) return;
+      var manzil = havola.getAttribute('href');
+      if (!manzil || manzil.charAt(0) === '#' || havola.target === '_blank') return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      e.preventDefault();
+      document.body.classList.add('sahifa-chiqish');
+      setTimeout(function () {
+        window.location.href = manzil;
+      }, 220);
+    });
+  </script>
+
+  <header class="header">
+    <a href="index.html" class="logo"><span class="logo-accent">L</span> finder</a>
+    <nav class="nav">
+      <a href="index.html">Bosh sahifa</a>
+      <a href="jadval.html">Jadval</a>
+      <a href="ustozlar.html" class="nav-faol">Ustozlar</a>
+      <a href="aloqa.html">Aloqa</a>
+      <button type="button" class="nav-btn">Kirish</button>
+    </nav>
+  </header>
+
+  <main class="sahifa-kirish">
+    <section class="sahifa-boshi">
+      <span class="hero-tag">Tajribali jamoa • L finder</span>
+      <h1 class="sahifa-sarlavha">Ustozlar ro'yxati</h1>
+      <p class="sahifa-izoh">Har bir ustoz, olib boradigan to'garagi va to'g'ridan-to'g'ri telefon raqami.</p>
+    </section>
+
+    <section class="ustozlar-tor">
+      <article class="karta ustoz-karta">
+        <span class="oqituvchi-belgi">To'garak: Frontend dasturlash</span>
+        <h3>Azizbek Karimov</h3>
+        <p class="ustoz-tel">Tel: +998 90 123 45 67</p>
+      </article>
+
+      <article class="karta ustoz-karta">
+        <span class="oqituvchi-belgi">To'garak: Ingliz tili</span>
+        <h3>Madina Rustamova</h3>
+        <p class="ustoz-tel">Tel: +998 91 234 56 78</p>
+      </article>
+
+      <article class="karta ustoz-karta">
+        <span class="oqituvchi-belgi">To'garak: Matematika</span>
+        <h3>Jasurbek Tursunov</h3>
+        <p class="ustoz-tel">Tel: +998 93 345 67 89</p>
+      </article>
+
+      <article class="karta ustoz-karta">
+        <span class="oqituvchi-belgi">To'garak: Grafik dizayn</span>
+        <h3>Nilufar Abdullayeva</h3>
+        <p class="ustoz-tel">Tel: +998 94 456 78 90</p>
+      </article>
+
+      <article class="karta ustoz-karta">
+        <span class="oqituvchi-belgi">To'garak: Robototexnika</span>
+        <h3>Sardorbek Alimov</h3>
+        <p class="ustoz-tel">Tel: +998 95 567 89 01</p>
+      </article>
+
+      <article class="karta ustoz-karta">
+        <span class="oqituvchi-belgi">To'garak: Koreys tili</span>
+        <h3>Sevara Nazarova</h3>
+        <p class="ustoz-tel">Tel: +998 97 678 90 12</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <div class="rejim-burchak">
+    <button type="button" class="rejim-kun" onclick="rejimniOzgartir('kun')">Kun</button>
+    <button type="button" class="rejim-tun" onclick="rejimniOzgartir('tun')">Tun</button>
+  </div>
+
+</body>
+</html>
