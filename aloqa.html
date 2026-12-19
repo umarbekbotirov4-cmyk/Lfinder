@@ -6,159 +6,65 @@
   <title>Aloqa — L finder</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="yuklanish">
-  <script>
-    if (!sessionStorage.getItem('lfinder_ichki_otish')) {
-      window.location.replace('index.html');
-    }
-    if (localStorage.getItem('rejim') === 'tun') {
-      document.body.classList.add('tun');
-    }
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        document.body.classList.remove('yuklanish');
-      });
-    });
+<body>
+  <input type="checkbox" id="tunRejim" class="holat-input">
 
-    function rejimniOzgartir(tur) {
-      if (tur === 'tun') {
-        document.body.classList.add('tun');
-        localStorage.setItem('rejim', 'tun');
-      } else {
-        document.body.classList.remove('tun');
-        localStorage.setItem('rejim', 'kun');
-      }
-    }
+  <div class="sayt-qobiq">
+    <header class="header">
+      <a href="index.html" class="logo" aria-label="L finder bosh sahifa">
+        <span class="logo-belgi" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.45 6.3 10.67 7.05 11.26a.72.72 0 0 0 .9 0C13.2 20.67 19.5 15.45 19.5 10c0-4.14-3.36-7.5-7.5-7.5Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M10.2 6.8v6.2h4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="logo-matn">
+          <span class="logo-accent">L</span><span class="logo-soz">finder</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="jadval.html">Jadval</a>
+        <a href="ustozlar.html">Ustozlar</a>
+        <a href="aloqa.html" class="nav-faol">Aloqa</a>
+      </nav>
+    </header>
 
-    function faolMenyuniYangila(manzil) {
-      var sahifa = manzil.split('/').pop() || 'index.html';
-      var havolalar = document.querySelectorAll('.nav a[href]');
-      havolalar.forEach(function (a) {
-        var href = a.getAttribute('href').split('/').pop();
-        if (href === sahifa) {
-          a.classList.add('nav-faol');
-        } else {
-          a.classList.remove('nav-faol');
-        }
-      });
-    }
+    <main class="sahifa-kirish">
+      <section class="sahifa-boshi">
+        <span class="hero-tag">Bog'lanish • L finder</span>
+        <h1 class="sahifa-sarlavha">Aloqa ma'lumotlari</h1>
+        <p class="sahifa-izoh">Telefon raqam va manzilimiz haqida batafsil ma'lumot oling.</p>
 
-    function sahifaYuklash(manzil, tarixgaQosh) {
-      var asosiy = document.querySelector('main');
-      if (!asosiy) return;
+        <div class="stat-qator">
+          <div class="stat-karta"><strong>24/7</strong><span>Ma'lumot bazasi</span></div>
+          <div class="stat-karta"><strong>Du–Yak</strong><span>Qabul soatlari</span></div>
+        </div>
+      </section>
 
-      sessionStorage.setItem('lfinder_ichki_otish', '1');
-      asosiy.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-      asosiy.style.opacity = '0';
-      asosiy.style.transform = 'translateY(8px)';
+      <section class="kartalar">
+        <article class="karta">
+          <span class="karta-raqam">01</span>
+          <h3>Telefon</h3>
+          <p>Qabulxona: <a href="tel:+998712001122" class="natija-tel">+998 71 200 11 22</a></p>
+          <p>Aloqa markazi: <a href="tel:+998909876543" class="natija-tel">+998 90 987 65 43</a></p>
+        </article>
 
-      fetch(manzil)
-        .then(function (javob) {
-          if (!javob.ok) throw new Error('Yuklab bolmadi');
-          return javob.text();
-        })
-        .then(function (htmlMatn) {
-          var parser = new DOMParser();
-          var yangiHujjat = parser.parseFromString(htmlMatn, 'text/html');
-          var yangiMain = yangiHujjat.querySelector('main');
+        <article class="karta">
+          <span class="karta-raqam">02</span>
+          <h3>Manzil</h3>
+          <p>Toshkent shahri, Chilonzor tumani, Bunyodkor shoh ko'chasi, 14-uy.</p>
+        </article>
+      </section>
+    </main>
 
-          if (!yangiMain) {
-            window.location.href = manzil;
-            return;
-          }
-
-          setTimeout(function () {
-            document.title = yangiHujjat.title;
-            asosiy.innerHTML = yangiMain.innerHTML;
-            faolMenyuniYangila(manzil);
-
-            if (tarixgaQosh) {
-              history.pushState(null, '', manzil);
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            asosiy.style.opacity = '1';
-            asosiy.style.transform = 'translateY(0)';
-          }, 180);
-        })
-        .catch(function () {
-          window.location.href = manzil;
-        });
-    }
-
-    document.addEventListener('click', function (e) {
-      var havola = e.target.closest('a[href]');
-      if (!havola) return;
-      var manzil = havola.getAttribute('href');
-      if (!manzil || manzil.charAt(0) === '#' || havola.target === '_blank') return;
-      if (manzil.indexOf('http') === 0 || manzil.indexOf('tel:') === 0 || manzil.indexOf('mailto:') === 0) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-      e.preventDefault();
-      sahifaYuklash(manzil, true);
-    });
-
-    window.addEventListener('popstate', function () {
-      sahifaYuklash(window.location.pathname.split('/').pop() || 'index.html', false);
-    });
-  </script>
-
-  <header class="header">
-    <a href="index.html" class="logo" aria-label="L finder bosh sahifa">
-      <span class="logo-belgi" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.45 6.3 10.67 7.05 11.26a.72.72 0 0 0 .9 0C13.2 20.67 19.5 15.45 19.5 10c0-4.14-3.36-7.5-7.5-7.5Z" stroke="currentColor" stroke-width="2"/>
-          <path d="M10.2 6.8v6.2h4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-      <span class="logo-matn">
-        <span class="logo-accent">L</span><span class="logo-soz">finder</span>
-      </span>
-    </a>
-    <nav class="nav">
-      <a href="index.html">Bosh sahifa</a>
-      <a href="jadval.html">Jadval</a>
-      <a href="ustozlar.html">Ustozlar</a>
-      <a href="aloqa.html" class="nav-faol">Aloqa</a>
-    </nav>
-  </header>
-
-  <main class="sahifa-kirish">
-    <section class="sahifa-boshi">
-      <span class="hero-tag">Bog'lanish • L finder</span>
-      <h1 class="sahifa-sarlavha">Aloqa ma'lumotlari</h1>
-      <p class="sahifa-izoh">Telefon raqam va manzilimiz haqida batafsil ma'lumot oling.</p>
-
-      <div class="stat-qator">
-        <div class="stat-karta"><strong>24/7</strong><span>Ma'lumot bazasi</span></div>
-        <div class="stat-karta"><strong>Du–Yak</strong><span>Qabul soatlari</span></div>
-      </div>
-    </section>
-
-    <section class="kartalar">
-      <article class="karta">
-        <span class="karta-raqam">01</span>
-        <h3>Telefon</h3>
-        <p>Qabulxona: <a href="tel:+998712001122" class="natija-tel">+998 71 200 11 22</a></p>
-        <p>Aloqa markazi: <a href="tel:+998909876543" class="natija-tel">+998 90 987 65 43</a></p>
-      </article>
-
-      <article class="karta">
-        <span class="karta-raqam">02</span>
-        <h3>Manzil</h3>
-        <p>Toshkent shahri, Chilonzor tumani, Bunyodkor shoh ko'chasi, 14-uy.</p>
-      </article>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
-  </footer>
-
-  <div class="rejim-burchak">
-    <button type="button" class="rejim-kun" onclick="rejimniOzgartir('kun')">Kun</button>
-    <button type="button" class="rejim-tun" onclick="rejimniOzgartir('tun')">Tun</button>
+    <footer class="footer">
+      <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
+    </footer>
   </div>
 
+  <div class="rejim-burchak">
+    <label for="tunRejim" class="rejim-tugma">Kun / Tun</label>
+  </div>
 </body>
 </html>

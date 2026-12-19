@@ -6,230 +6,99 @@
   <title>Ustozlar — L finder</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="yuklanish">
-  <script>
-    if (!sessionStorage.getItem('lfinder_ichki_otish')) {
-      window.location.replace('index.html');
-    }
-    if (localStorage.getItem('rejim') === 'tun') {
-      document.body.classList.add('tun');
-    }
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        document.body.classList.remove('yuklanish');
-      });
-    });
+<body>
+  <input type="checkbox" id="tunRejim" class="holat-input">
 
-    function rejimniOzgartir(tur) {
-      if (tur === 'tun') {
-        document.body.classList.add('tun');
-        localStorage.setItem('rejim', 'tun');
-      } else {
-        document.body.classList.remove('tun');
-        localStorage.setItem('rejim', 'kun');
-      }
-    }
-
-    var ustozYonalish = 'Barchasi';
-
-    function ustozYonalishTanla(tugma, yonalish) {
-      ustozYonalish = yonalish;
-      var tugmalar = document.querySelectorAll('.ustoz-filtr-btn');
-      tugmalar.forEach(function (b) { b.classList.remove('faol'); });
-      if (tugma) tugma.classList.add('faol');
-      ustozFiltrla();
-    }
-
-    function ustozFiltrla() {
-      var input = document.getElementById('ustozQidiruv');
-      var soz = input ? input.value.trim().toLowerCase() : '';
-      var kartalar = document.querySelectorAll('#ustozlarTor .ustoz-karta');
-      var korinadigan = 0;
-
-      kartalar.forEach(function (k) {
-        var yonalish = k.getAttribute('data-yonalish');
-        var matn = k.textContent.toLowerCase();
-        var yonalishMos = ustozYonalish === 'Barchasi' || yonalish === ustozYonalish;
-        var sozMos = !soz || matn.indexOf(soz) !== -1;
-        if (yonalishMos && sozMos) {
-          k.style.display = '';
-          korinadigan++;
-        } else {
-          k.style.display = 'none';
-        }
-      });
-
-      var sanoq = document.getElementById('ustozSanoq');
-      if (sanoq) sanoq.textContent = korinadigan + " ta ustoz ko'rsatilmoqda";
-    }
-
-    function faolMenyuniYangila(manzil) {
-      var sahifa = manzil.split('/').pop() || 'index.html';
-      var havolalar = document.querySelectorAll('.nav a[href]');
-      havolalar.forEach(function (a) {
-        var href = a.getAttribute('href').split('/').pop();
-        if (href === sahifa) {
-          a.classList.add('nav-faol');
-        } else {
-          a.classList.remove('nav-faol');
-        }
-      });
-    }
-
-    function sahifaYuklash(manzil, tarixgaQosh) {
-      var asosiy = document.querySelector('main');
-      if (!asosiy) return;
-
-      sessionStorage.setItem('lfinder_ichki_otish', '1');
-      asosiy.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-      asosiy.style.opacity = '0';
-      asosiy.style.transform = 'translateY(8px)';
-
-      fetch(manzil)
-        .then(function (javob) {
-          if (!javob.ok) throw new Error('Yuklab bolmadi');
-          return javob.text();
-        })
-        .then(function (htmlMatn) {
-          var parser = new DOMParser();
-          var yangiHujjat = parser.parseFromString(htmlMatn, 'text/html');
-          var yangiMain = yangiHujjat.querySelector('main');
-
-          if (!yangiMain) {
-            window.location.href = manzil;
-            return;
-          }
-
-          setTimeout(function () {
-            document.title = yangiHujjat.title;
-            asosiy.innerHTML = yangiMain.innerHTML;
-            faolMenyuniYangila(manzil);
-
-            if (tarixgaQosh) {
-              history.pushState(null, '', manzil);
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            asosiy.style.opacity = '1';
-            asosiy.style.transform = 'translateY(0)';
-          }, 180);
-        })
-        .catch(function () {
-          window.location.href = manzil;
-        });
-    }
-
-    document.addEventListener('click', function (e) {
-      var havola = e.target.closest('a[href]');
-      if (!havola) return;
-      var manzil = havola.getAttribute('href');
-      if (!manzil || manzil.charAt(0) === '#' || havola.target === '_blank') return;
-      if (manzil.indexOf('http') === 0 || manzil.indexOf('tel:') === 0 || manzil.indexOf('mailto:') === 0) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-      e.preventDefault();
-      sahifaYuklash(manzil, true);
-    });
-
-    window.addEventListener('popstate', function () {
-      sahifaYuklash(window.location.pathname.split('/').pop() || 'index.html', false);
-    });
-  </script>
-
-  <header class="header">
-    <a href="index.html" class="logo" aria-label="L finder bosh sahifa">
-      <span class="logo-belgi" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.45 6.3 10.67 7.05 11.26a.72.72 0 0 0 .9 0C13.2 20.67 19.5 15.45 19.5 10c0-4.14-3.36-7.5-7.5-7.5Z" stroke="currentColor" stroke-width="2"/>
-          <path d="M10.2 6.8v6.2h4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-      <span class="logo-matn">
-        <span class="logo-accent">L</span><span class="logo-soz">finder</span>
-      </span>
-    </a>
-    <nav class="nav">
-      <a href="index.html">Bosh sahifa</a>
-      <a href="jadval.html">Jadval</a>
-      <a href="ustozlar.html" class="nav-faol">Ustozlar</a>
-      <a href="aloqa.html">Aloqa</a>
-    </nav>
-  </header>
-
-  <main class="sahifa-kirish">
-    <section class="sahifa-boshi">
-      <span class="hero-tag">Tajribali jamoa • L finder</span>
-      <h1 class="sahifa-sarlavha">Ustozlar ro'yxati</h1>
-      <p class="sahifa-izoh">Har bir ustoz, olib boradigan to'garagi va to'g'ridan-to'g'ri telefon raqami.</p>
-
-      <div class="bolim-panel">
-        <div class="qidiruv-quti">
-          <svg class="qidiruv-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
-            <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <div class="sayt-qobiq">
+    <header class="header">
+      <a href="index.html" class="logo" aria-label="L finder bosh sahifa">
+        <span class="logo-belgi" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.45 6.3 10.67 7.05 11.26a.72.72 0 0 0 .9 0C13.2 20.67 19.5 15.45 19.5 10c0-4.14-3.36-7.5-7.5-7.5Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M10.2 6.8v6.2h4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <input type="text" id="ustozQidiruv" placeholder="Ustoz ismi yoki to'garak bo'yicha qidiring..." oninput="ustozFiltrla()">
+        </span>
+        <span class="logo-matn">
+          <span class="logo-accent">L</span><span class="logo-soz">finder</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="jadval.html">Jadval</a>
+        <a href="ustozlar.html" class="nav-faol">Ustozlar</a>
+        <a href="aloqa.html">Aloqa</a>
+      </nav>
+    </header>
+
+    <main class="sahifa-kirish">
+      <section class="sahifa-boshi">
+        <span class="hero-tag">Tajribali jamoa • L finder</span>
+        <h1 class="sahifa-sarlavha">Ustozlar ro'yxati</h1>
+        <p class="sahifa-izoh">Har bir ustoz, olib boradigan to'garagi va to'g'ridan-to'g'ri telefon raqami.</p>
+
+        <input type="radio" name="ustozFiltr" id="uBarchasi" class="holat-input" checked>
+        <input type="radio" name="ustozFiltr" id="uIT" class="holat-input">
+        <input type="radio" name="ustozFiltr" id="uTillar" class="holat-input">
+        <input type="radio" name="ustozFiltr" id="uDizayn" class="holat-input">
+        <input type="radio" name="ustozFiltr" id="uMatematika" class="holat-input">
+
+        <div class="bolim-panel">
+          <div class="filtr-qator">
+            <label for="uBarchasi" class="filtr-btn">Barchasi</label>
+            <label for="uIT" class="filtr-btn">IT</label>
+            <label for="uTillar" class="filtr-btn">Tillar</label>
+            <label for="uDizayn" class="filtr-btn">Dizayn</label>
+            <label for="uMatematika" class="filtr-btn">Matematika</label>
+          </div>
         </div>
+      </section>
 
-        <div class="filtr-qator">
-          <button type="button" class="filtr-btn ustoz-filtr-btn faol" onclick="ustozYonalishTanla(this, 'Barchasi')">Barchasi</button>
-          <button type="button" class="filtr-btn ustoz-filtr-btn" onclick="ustozYonalishTanla(this, 'IT')">IT</button>
-          <button type="button" class="filtr-btn ustoz-filtr-btn" onclick="ustozYonalishTanla(this, 'Tillar')">Tillar</button>
-          <button type="button" class="filtr-btn ustoz-filtr-btn" onclick="ustozYonalishTanla(this, 'Dizayn')">Dizayn</button>
-          <button type="button" class="filtr-btn ustoz-filtr-btn" onclick="ustozYonalishTanla(this, 'Matematika')">Matematika</button>
-        </div>
+      <section class="ustozlar-tor">
+        <article class="karta ustoz-karta" data-yonalish="IT">
+          <span class="oqituvchi-belgi">To'garak: Frontend dasturlash</span>
+          <h3>Azizbek Karimov</h3>
+          <p class="ustoz-tel">Tel: <a href="tel:+998901234567" class="natija-tel">+998 90 123 45 67</a></p>
+        </article>
 
-        <p id="ustozSanoq" class="natija-sanoq">6 ta ustoz ko'rsatilmoqda</p>
-      </div>
-    </section>
+        <article class="karta ustoz-karta" data-yonalish="Tillar">
+          <span class="oqituvchi-belgi">To'garak: Ingliz tili</span>
+          <h3>Madina Rustamova</h3>
+          <p class="ustoz-tel">Tel: <a href="tel:+998912345678" class="natija-tel">+998 91 234 56 78</a></p>
+        </article>
 
-    <section class="ustozlar-tor" id="ustozlarTor">
-      <article class="karta ustoz-karta" data-yonalish="IT">
-        <span class="oqituvchi-belgi">To'garak: Frontend dasturlash</span>
-        <h3>Azizbek Karimov</h3>
-        <p class="ustoz-tel">Tel: +998 90 123 45 67</p>
-      </article>
+        <article class="karta ustoz-karta" data-yonalish="Matematika">
+          <span class="oqituvchi-belgi">To'garak: Matematika</span>
+          <h3>Jasurbek Tursunov</h3>
+          <p class="ustoz-tel">Tel: <a href="tel:+998933456789" class="natija-tel">+998 93 345 67 89</a></p>
+        </article>
 
-      <article class="karta ustoz-karta" data-yonalish="Tillar">
-        <span class="oqituvchi-belgi">To'garak: Ingliz tili</span>
-        <h3>Madina Rustamova</h3>
-        <p class="ustoz-tel">Tel: +998 91 234 56 78</p>
-      </article>
+        <article class="karta ustoz-karta" data-yonalish="Dizayn">
+          <span class="oqituvchi-belgi">To'garak: Grafik dizayn</span>
+          <h3>Nilufar Abdullayeva</h3>
+          <p class="ustoz-tel">Tel: <a href="tel:+998944567890" class="natija-tel">+998 94 456 78 90</a></p>
+        </article>
 
-      <article class="karta ustoz-karta" data-yonalish="Matematika">
-        <span class="oqituvchi-belgi">To'garak: Matematika</span>
-        <h3>Jasurbek Tursunov</h3>
-        <p class="ustoz-tel">Tel: +998 93 345 67 89</p>
-      </article>
+        <article class="karta ustoz-karta" data-yonalish="IT">
+          <span class="oqituvchi-belgi">To'garak: Robototexnika</span>
+          <h3>Sardorbek Alimov</h3>
+          <p class="ustoz-tel">Tel: <a href="tel:+998955678901" class="natija-tel">+998 95 567 89 01</a></p>
+        </article>
 
-      <article class="karta ustoz-karta" data-yonalish="Dizayn">
-        <span class="oqituvchi-belgi">To'garak: Grafik dizayn</span>
-        <h3>Nilufar Abdullayeva</h3>
-        <p class="ustoz-tel">Tel: +998 94 456 78 90</p>
-      </article>
+        <article class="karta ustoz-karta" data-yonalish="Tillar">
+          <span class="oqituvchi-belgi">To'garak: Koreys tili</span>
+          <h3>Sevara Nazarova</h3>
+          <p class="ustoz-tel">Tel: <a href="tel:+998976789012" class="natija-tel">+998 97 678 90 12</a></p>
+        </article>
+      </section>
+    </main>
 
-      <article class="karta ustoz-karta" data-yonalish="IT">
-        <span class="oqituvchi-belgi">To'garak: Robototexnika</span>
-        <h3>Sardorbek Alimov</h3>
-        <p class="ustoz-tel">Tel: +998 95 567 89 01</p>
-      </article>
-
-      <article class="karta ustoz-karta" data-yonalish="Tillar">
-        <span class="oqituvchi-belgi">To'garak: Koreys tili</span>
-        <h3>Sevara Nazarova</h3>
-        <p class="ustoz-tel">Tel: +998 97 678 90 12</p>
-      </article>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
-  </footer>
-
-  <div class="rejim-burchak">
-    <button type="button" class="rejim-kun" onclick="rejimniOzgartir('kun')">Kun</button>
-    <button type="button" class="rejim-tun" onclick="rejimniOzgartir('tun')">Tun</button>
+    <footer class="footer">
+      <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
+    </footer>
   </div>
 
+  <div class="rejim-burchak">
+    <label for="tunRejim" class="rejim-tugma">Kun / Tun</label>
+  </div>
 </body>
 </html>
