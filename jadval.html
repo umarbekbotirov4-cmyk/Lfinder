@@ -8,6 +8,9 @@
 </head>
 <body class="yuklanish">
   <script>
+    if (!sessionStorage.getItem('lfinder_ichki_otish')) {
+      window.location.replace('index.html');
+    }
     if (localStorage.getItem('rejim') === 'tun') {
       document.body.classList.add('tun');
     }
@@ -27,29 +30,112 @@
       }
     }
 
+    function jadvalFiltr(tugma, tur) {
+      var tugmalar = document.querySelectorAll('.bolim-filtr-btn');
+      tugmalar.forEach(function (b) { b.classList.remove('faol'); });
+      if (tugma) tugma.classList.add('faol');
+
+      var qatorlar = document.querySelectorAll('#jadvalBody tr');
+      qatorlar.forEach(function (tr) {
+        var toifa = tr.getAttribute('data-toifa');
+        if (tur === 'barchasi' || toifa === tur) {
+          tr.style.display = '';
+        } else {
+          tr.style.display = 'none';
+        }
+      });
+    }
+
+    function faolMenyuniYangila(manzil) {
+      var sahifa = manzil.split('/').pop() || 'index.html';
+      var havolalar = document.querySelectorAll('.nav a[href]');
+      havolalar.forEach(function (a) {
+        var href = a.getAttribute('href').split('/').pop();
+        if (href === sahifa) {
+          a.classList.add('nav-faol');
+        } else {
+          a.classList.remove('nav-faol');
+        }
+      });
+    }
+
+    function sahifaYuklash(manzil, tarixgaQosh) {
+      var asosiy = document.querySelector('main');
+      if (!asosiy) return;
+
+      sessionStorage.setItem('lfinder_ichki_otish', '1');
+      asosiy.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+      asosiy.style.opacity = '0';
+      asosiy.style.transform = 'translateY(8px)';
+
+      fetch(manzil)
+        .then(function (javob) {
+          if (!javob.ok) throw new Error('Yuklab bolmadi');
+          return javob.text();
+        })
+        .then(function (htmlMatn) {
+          var parser = new DOMParser();
+          var yangiHujjat = parser.parseFromString(htmlMatn, 'text/html');
+          var yangiMain = yangiHujjat.querySelector('main');
+
+          if (!yangiMain) {
+            window.location.href = manzil;
+            return;
+          }
+
+          setTimeout(function () {
+            document.title = yangiHujjat.title;
+            asosiy.innerHTML = yangiMain.innerHTML;
+            faolMenyuniYangila(manzil);
+
+            if (tarixgaQosh) {
+              history.pushState(null, '', manzil);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            asosiy.style.opacity = '1';
+            asosiy.style.transform = 'translateY(0)';
+          }, 180);
+        })
+        .catch(function () {
+          window.location.href = manzil;
+        });
+    }
+
     document.addEventListener('click', function (e) {
       var havola = e.target.closest('a[href]');
       if (!havola) return;
       var manzil = havola.getAttribute('href');
       if (!manzil || manzil.charAt(0) === '#' || havola.target === '_blank') return;
+      if (manzil.indexOf('http') === 0 || manzil.indexOf('tel:') === 0 || manzil.indexOf('mailto:') === 0) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
       e.preventDefault();
-      document.body.classList.add('sahifa-chiqish');
-      setTimeout(function () {
-        window.location.href = manzil;
-      }, 220);
+      sahifaYuklash(manzil, true);
+    });
+
+    window.addEventListener('popstate', function () {
+      sahifaYuklash(window.location.pathname.split('/').pop() || 'index.html', false);
     });
   </script>
 
   <header class="header">
-    <a href="index.html" class="logo"><span class="logo-accent">L</span> finder</a>
+    <a href="index.html" class="logo" aria-label="L finder bosh sahifa">
+      <span class="logo-belgi" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.45 6.3 10.67 7.05 11.26a.72.72 0 0 0 .9 0C13.2 20.67 19.5 15.45 19.5 10c0-4.14-3.36-7.5-7.5-7.5Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M10.2 6.8v6.2h4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="logo-matn">
+        <span class="logo-accent">L</span><span class="logo-soz">finder</span>
+      </span>
+    </a>
     <nav class="nav">
       <a href="index.html">Bosh sahifa</a>
       <a href="jadval.html" class="nav-faol">Jadval</a>
       <a href="ustozlar.html">Ustozlar</a>
       <a href="aloqa.html">Aloqa</a>
-      <button type="button" class="nav-btn">Kirish</button>
     </nav>
   </header>
 
@@ -58,9 +144,21 @@
       <span class="hero-tag">Haftalik tartib • L finder</span>
       <h1 class="sahifa-sarlavha">To'garaklar va ish vaqti jadvali</h1>
       <p class="sahifa-izoh">Haftaning har kuni o'tadigan to'garaklar va markazlarning ish vaqti bilan tanishing.</p>
+
+      <div class="stat-qator">
+        <div class="stat-karta"><strong>7 kun</strong><span>Haftalik qamrov</span></div>
+        <div class="stat-karta"><strong>6 yo'nalish</strong><span>IT, Tillar, Dizayn</span></div>
+        <div class="stat-karta"><strong>09:00–20:00</strong><span>Asosiy ish vaqti</span></div>
+      </div>
     </section>
 
     <section class="jadval-bolim">
+      <div class="bolim-boshqaruv">
+        <button type="button" class="filtr-btn bolim-filtr-btn faol" onclick="jadvalFiltr(this, 'barchasi')">Barchasi</button>
+        <button type="button" class="filtr-btn bolim-filtr-btn" onclick="jadvalFiltr(this, 'ish')">Ish kunlari</button>
+        <button type="button" class="filtr-btn bolim-filtr-btn" onclick="jadvalFiltr(this, 'dam')">Dam olish</button>
+      </div>
+
       <div class="jadval-karta">
         <table class="jadval">
           <thead>
@@ -70,38 +168,38 @@
               <th>Ish vaqti</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
+          <tbody id="jadvalBody">
+            <tr data-toifa="ish">
               <td>Dushanba</td>
               <td>Frontend dasturlash, Ingliz tili, Robototexnika</td>
               <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
             </tr>
-            <tr>
+            <tr data-toifa="ish">
               <td>Seshanba</td>
               <td>Matematika, Grafik dizayn, Ingliz tili</td>
               <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
             </tr>
-            <tr>
+            <tr data-toifa="ish">
               <td>Chorshanba</td>
               <td>Frontend dasturlash, Robototexnika, Koreys tili</td>
               <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
             </tr>
-            <tr>
+            <tr data-toifa="ish">
               <td>Payshanba</td>
               <td>Matematika, Grafik dizayn, Koreys tili</td>
               <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
             </tr>
-            <tr>
+            <tr data-toifa="ish">
               <td>Juma</td>
               <td>Frontend dasturlash, Ingliz tili, IT loyihalar</td>
               <td><span class="vaqt-belgi">09:00 – 20:00</span></td>
             </tr>
-            <tr>
+            <tr data-toifa="dam">
               <td>Shanba</td>
               <td>Robototexnika, Matematika, Amaliy mashg'ulotlar</td>
               <td><span class="vaqt-belgi">10:00 – 18:00</span></td>
             </tr>
-            <tr>
+            <tr data-toifa="dam">
               <td>Yakshanba</td>
               <td>Mustaqil tayyorgarlik va maslahat soatlari</td>
               <td><span class="vaqt-belgi">10:00 – 15:00</span></td>

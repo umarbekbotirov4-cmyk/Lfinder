@@ -17,6 +17,8 @@
       });
     });
 
+    sessionStorage.setItem('lfinder_ichki_otish', '1');
+
     function rejimniOzgartir(tur) {
       if (tur === 'tun') {
         document.body.classList.add('tun');
@@ -27,40 +29,197 @@
       }
     }
 
+    var markazlar = [
+      { nomi: "Najot Ta'lim", yonalish: "IT", kurs: "Frontend, Backend, Grafik dizayn", manzil: "Chilonzor tumani", vaqt: "09:00–21:00", reyting: "4.9 ★", tel: "+998 78 888 98 88" },
+      { nomi: "PDP Academy", yonalish: "IT", kurs: "Java, Python, Frontend, Flutter", manzil: "Sergeli tumani", vaqt: "09:00–20:00", reyting: "4.8 ★", tel: "+998 78 777 47 47" },
+      { nomi: "Everest Education", yonalish: "Tillar", kurs: "IELTS, Ingliz tili, General English", manzil: "Yunusobod tumani", vaqt: "08:30–20:30", reyting: "4.9 ★", tel: "+998 71 200 11 22" },
+      { nomi: "Cambridge Learning", yonalish: "Tillar", kurs: "Ingliz tili, Kids English, IELTS", manzil: "Mirzo Ulug'bek tumani", vaqt: "09:00–19:30", reyting: "4.7 ★", tel: "+998 71 207 00 07" },
+      { nomi: "ProWeb", yonalish: "Dizayn", kurs: "UI/UX dizayn, Motion, SMM, Web", manzil: "Mirobod tumani", vaqt: "09:30–20:00", reyting: "4.8 ★", tel: "+998 90 123 45 67" },
+      { nomi: "Alfa Matematika", yonalish: "Matematika", kurs: "Matematika, Fizika, DTM tayyorgarlik", manzil: "Olmazor tumani", vaqt: "08:00–19:00", reyting: "4.9 ★", tel: "+998 93 345 67 89" }
+    ];
+
+    var tanlanganYonalish = "Barchasi";
+
+    function natijalarniChiz() {
+      var royxat = document.getElementById('qidiruvNatijalari');
+      var kiritish = document.getElementById('qidiruvInput');
+      var sanoq = document.getElementById('natijaSanoq');
+      if (!royxat || !kiritish) return;
+
+      var soz = kiritish.value.trim().toLowerCase();
+      var moslar = markazlar.filter(function (m) {
+        var yonalishMos = tanlanganYonalish === "Barchasi" || m.yonalish === tanlanganYonalish;
+        var matn = (m.nomi + " " + m.yonalish + " " + m.kurs + " " + m.manzil).toLowerCase();
+        var qidiruvMos = !soz || matn.indexOf(soz) !== -1;
+        return yonalishMos && qidiruvMos;
+      });
+
+      if (sanoq) {
+        sanoq.textContent = moslar.length + " ta markaz topildi";
+      }
+
+      if (moslar.length === 0) {
+        royxat.innerHTML = '<div class="qidiruv-bosh">Hech qanday o\'quv markaz topilmadi. Boshqa so\'z bilan urinib ko\'ring.</div>';
+        return;
+      }
+
+      royxat.innerHTML = moslar.map(function (m) {
+        return (
+          '<article class="natija-karta">' +
+            '<div class="natija-yuqori">' +
+              '<h4>' + m.nomi + '</h4>' +
+              '<div class="natija-badgelar">' +
+                '<span class="natija-reyting">' + m.reyting + '</span>' +
+                '<span class="natija-teg">' + m.yonalish + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<p class="natija-kurs">' + m.kurs + '</p>' +
+            '<div class="natija-past">' +
+              '<span>' + m.manzil + ' • ' + m.vaqt + '</span>' +
+              '<a href="tel:' + m.tel.replace(/\s+/g, '') + '" class="natija-tel">' + m.tel + '</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function yonalishTanla(tugma, yonalish) {
+      tanlanganYonalish = yonalish;
+      var tugmalar = document.querySelectorAll('.filtr-btn');
+      tugmalar.forEach(function (b) {
+        b.classList.remove('faol');
+      });
+      tugma.classList.add('faol');
+      natijalarniChiz();
+    }
+
+    function qidiruvOynaniOch() {
+      var modal = document.getElementById('qidiruvModal');
+      if (!modal) return;
+      modal.classList.add('ochiq');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      natijalarniChiz();
+      setTimeout(function () {
+        var input = document.getElementById('qidiruvInput');
+        if (input) input.focus();
+      }, 120);
+    }
+
+    function qidiruvOynaniYop() {
+      var modal = document.getElementById('qidiruvModal');
+      if (!modal) return;
+      modal.classList.remove('ochiq');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        qidiruvOynaniYop();
+      }
+    });
+
+    function faolMenyuniYangila(manzil) {
+      var sahifa = manzil.split('/').pop() || 'index.html';
+      var havolalar = document.querySelectorAll('.nav a[href]');
+      havolalar.forEach(function (a) {
+        var href = a.getAttribute('href').split('/').pop();
+        if (href === sahifa) {
+          a.classList.add('nav-faol');
+        } else {
+          a.classList.remove('nav-faol');
+        }
+      });
+    }
+
+    function sahifaYuklash(manzil, tarixgaQosh) {
+      var asosiy = document.querySelector('main');
+      if (!asosiy) return;
+
+      sessionStorage.setItem('lfinder_ichki_otish', '1');
+      asosiy.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+      asosiy.style.opacity = '0';
+      asosiy.style.transform = 'translateY(8px)';
+
+      fetch(manzil)
+        .then(function (javob) {
+          if (!javob.ok) throw new Error('Yuklab bolmadi');
+          return javob.text();
+        })
+        .then(function (htmlMatn) {
+          var parser = new DOMParser();
+          var yangiHujjat = parser.parseFromString(htmlMatn, 'text/html');
+          var yangiMain = yangiHujjat.querySelector('main');
+
+          if (!yangiMain) {
+            window.location.href = manzil;
+            return;
+          }
+
+          setTimeout(function () {
+            document.title = yangiHujjat.title;
+            asosiy.innerHTML = yangiMain.innerHTML;
+            faolMenyuniYangila(manzil);
+
+            if (tarixgaQosh) {
+              history.pushState(null, '', manzil);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            asosiy.style.opacity = '1';
+            asosiy.style.transform = 'translateY(0)';
+          }, 180);
+        })
+        .catch(function () {
+          window.location.href = manzil;
+        });
+    }
+
     document.addEventListener('click', function (e) {
       var havola = e.target.closest('a[href]');
       if (!havola) return;
       var manzil = havola.getAttribute('href');
       if (!manzil || manzil.charAt(0) === '#' || havola.target === '_blank') return;
+      if (manzil.indexOf('http') === 0 || manzil.indexOf('tel:') === 0 || manzil.indexOf('mailto:') === 0) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
       e.preventDefault();
-      document.body.classList.add('sahifa-chiqish');
-      setTimeout(function () {
-        window.location.href = manzil;
-      }, 220);
+      sahifaYuklash(manzil, true);
+    });
+
+    window.addEventListener('popstate', function () {
+      sahifaYuklash(window.location.pathname.split('/').pop() || 'index.html', false);
     });
   </script>
 
   <header class="header">
-    <a href="index.html" class="logo"><span class="logo-accent">L</span> finder</a>
+    <a href="index.html" class="logo" aria-label="L finder bosh sahifa">
+      <span class="logo-belgi" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.5C7.86 2.5 4.5 5.86 4.5 10c0 5.45 6.3 10.67 7.05 11.26a.72.72 0 0 0 .9 0C13.2 20.67 19.5 15.45 19.5 10c0-4.14-3.36-7.5-7.5-7.5Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M10.2 6.8v6.2h4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="logo-matn">
+        <span class="logo-accent">L</span><span class="logo-soz">finder</span>
+      </span>
+    </a>
     <nav class="nav">
       <a href="index.html" class="nav-faol">Bosh sahifa</a>
       <a href="jadval.html">Jadval</a>
       <a href="ustozlar.html">Ustozlar</a>
       <a href="aloqa.html">Aloqa</a>
-      <button type="button" class="nav-btn">Kirish</button>
     </nav>
   </header>
 
   <main class="sahifa-kirish">
     <section class="hero" id="bosh-sahifa">
-      <span class="hero-tag">Demo Day Loyiha • L finder</span>
+      <span class="hero-tag">O'quv markaz radar • L finder</span>
       <h1 class="hero-title">O'zingizga mos o'quv markazni L finder bilan tez toping</h1>
-      <p class="hero-desc">Foydalanuvchi saytga kirib, o'ziga mos o'quv markazni qidiradi, lekin ko'pincha ishonchli ma'lumot va to'g'ridan-to'g'ri bog'lanish imkonini topishga qiynaladi.</p>
+      <p class="hero-desc">Yo'nalish, tuman va ish vaqti bo'yicha ishonchli o'quv markazlarni solishtiring, ustozlar jadvali va aloqa raqamlarini bir joyda ko'ring.</p>
       <div class="hero-actions">
-        <button type="button" class="btn-primary">Markaz qidirish</button>
-        <button type="button" class="btn-secondary">Ro'yxatdan o'tish</button>
+        <button type="button" class="btn-primary" onclick="qidiruvOynaniOch()">Markaz qidirish</button>
       </div>
     </section>
 
@@ -88,6 +247,39 @@
   <footer class="footer">
     <p>© 2026 L finder. Barcha huquqlar himoyalangan.</p>
   </footer>
+
+  <!-- Qidiruv Modal Oynasi -->
+  <div id="qidiruvModal" class="modal-fon" aria-hidden="true" onclick="if (event.target === this) qidiruvOynaniYop();">
+    <div class="modal-oyna" role="dialog" aria-modal="true" aria-labelledby="qidiruvSarlavha">
+      <div class="modal-boshi">
+        <div>
+          <span class="hero-tag">L finder • Qidiruv</span>
+          <h2 id="qidiruvSarlavha">O'quv markaz qidirish</h2>
+        </div>
+        <button type="button" class="modal-yopish" onclick="qidiruvOynaniYop()" aria-label="Yopish">×</button>
+      </div>
+
+      <div class="qidiruv-quti">
+        <svg class="qidiruv-ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="qidiruvInput" placeholder="Markaz nomi, yo'nalish yoki tuman yozing..." oninput="natijalarniChiz()">
+      </div>
+
+      <div class="filtr-qator">
+        <button type="button" class="filtr-btn faol" onclick="yonalishTanla(this, 'Barchasi')">Barchasi</button>
+        <button type="button" class="filtr-btn" onclick="yonalishTanla(this, 'IT')">IT</button>
+        <button type="button" class="filtr-btn" onclick="yonalishTanla(this, 'Tillar')">Tillar</button>
+        <button type="button" class="filtr-btn" onclick="yonalishTanla(this, 'Dizayn')">Dizayn</button>
+        <button type="button" class="filtr-btn" onclick="yonalishTanla(this, 'Matematika')">Matematika</button>
+      </div>
+
+      <p id="natijaSanoq" class="natija-sanoq"></p>
+
+      <div id="qidiruvNatijalari" class="qidiruv-natijalar"></div>
+    </div>
+  </div>
 
   <div class="rejim-burchak">
     <button type="button" class="rejim-kun" onclick="rejimniOzgartir('kun')">Kun</button>
